@@ -25,7 +25,7 @@ import java.io.IOException
 /** Stream/download quality preset. FLAC requires a Yandex Plus subscription. */
 enum class YandexQuality { NORMAL, HIGH, LOSSLESS }
 
-class YandexMusicException(message: String, cause: Throwable? = null) :
+open class YandexMusicException(message: String, cause: Throwable? = null) :
     IOException(message, cause)
 
 class YandexUnauthorizedException(message: String) : YandexMusicException(message)
