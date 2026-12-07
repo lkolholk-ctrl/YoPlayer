@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Standard USB Audio Class devices (UAC 1.0 / UAC 2.0) -->
+    <usb-device class="1" />
+    <!-- Composite / per-interface USB Audio DACs (interface-level class 1) -->
+    <usb-device class="0" />
+    <!-- Miscellaneous IAD devices (modern UAC 2.0 Hi-Res dongles: KT02H20, FiiO, ESS, Cirrus, etc.) -->
+    <usb-device class="239" subclass="2" protocol="1" />
+</resources>
