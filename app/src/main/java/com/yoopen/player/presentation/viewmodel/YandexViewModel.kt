@@ -45,7 +45,7 @@ class YandexViewModel @Inject constructor(
     private val _error = MutableStateFlow<String?>(null)
     val error: StateFlow<String?> = _error.asStateFlow()
 
-    /** Track search (GET /search?type=track). A blank query clears the results. */
+    /** Track search via GET /search?type=all (searchAll().tracks). A blank query clears the results. */
     fun search(query: String) {
         val q = query.trim()
         if (q.isBlank()) {
@@ -56,7 +56,10 @@ class YandexViewModel @Inject constructor(
         viewModelScope.launch {
             _isSearching.value = true
             _error.value = null
-            runCatching { api.searchTracks(q) }
+            // NOTE: type=track (searchTracks) fails against the API; type=all
+            // (searchAll) is the path verified working in LiquidMusicGlass,
+            // so search goes through searchAll and only its tracks are shown.
+            runCatching { api.searchAll(q).tracks }
                 .onSuccess { _tracks.value = it }
                 .onFailure { e ->
                     _tracks.value = emptyList()
